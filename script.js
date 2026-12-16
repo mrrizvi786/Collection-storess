@@ -1,4 +1,43 @@
-const WHATSAPP_NUMBER = "917307663754";
+/* Furniro Storefront Script */
+const WHATSAPP_NUMBER = "919876543210";
+const FREE_SHIPPING_GOAL = 10000;
+
+const PROMO_CODES = {
+  FURNIRO10: { type: "percent", value: 10, label: "10% off" },
+  FURNIRO500: { type: "flat", value: 500, label: "₹500 off" }
+};
+
+const POLICIES = {
+  shipping: {
+    title: "Shipping & 7-Day Easy Returns",
+    paragraphs: [
+      "Orders above ₹10,000 qualify for Free Express Doorstep Delivery across India. Standard delivery takes 3–5 business days.",
+      "Every piece is inspected before dispatch and delivered with complimentary basic assembly.",
+      "If a product arrives damaged or does not match your order, request a free pickup or replacement within 7 days of delivery."
+    ]
+  },
+  privacy: {
+    title: "Privacy Policy",
+    paragraphs: [
+      "Your name, phone number, and delivery address are used strictly to fulfill and deliver your furniture order.",
+      "We never sell, rent, or share customer contact information with third-party marketers."
+    ]
+  },
+  terms: {
+    title: "Terms & Conditions",
+    paragraphs: [
+      "All prices are inclusive of GST. Promotional codes (such as FURNIRO10) apply once per order before checkout confirmation.",
+      "Natural solid wood grains and polish shades may vary slightly from studio photographs—each piece is uniquely handcrafted."
+    ]
+  },
+  warranty: {
+    title: "2-Year Structural Warranty",
+    paragraphs: [
+      "Furniro covers manufacturing defects, frame joints, and termite resistance on all solid hardwood furniture for 24 months from delivery.",
+      "Keep your Order ID handy for priority warranty support via WhatsApp or support@furniro.in."
+    ]
+  }
+};
 
 const products = [
   {
@@ -10,6 +49,8 @@ const products = [
     oldPrice: 6500,
     badge: "-30%",
     badgeType: "discount",
+    rating: "4.8",
+    reviews: 124,
     image: "https://images.unsplash.com/photo-1592078615290-033ee584e267?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -21,6 +62,8 @@ const products = [
     oldPrice: null,
     badge: null,
     badgeType: null,
+    rating: "4.6",
+    reviews: 89,
     image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -32,6 +75,8 @@ const products = [
     oldPrice: 49999,
     badge: "-50%",
     badgeType: "discount",
+    rating: "4.9",
+    reviews: 210,
     image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -43,6 +88,8 @@ const products = [
     oldPrice: null,
     badge: "New",
     badgeType: "new",
+    rating: "4.7",
+    reviews: 64,
     image: "https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -54,6 +101,8 @@ const products = [
     oldPrice: null,
     badge: null,
     badgeType: null,
+    rating: "4.5",
+    reviews: 52,
     image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -65,6 +114,8 @@ const products = [
     oldPrice: null,
     badge: "New",
     badgeType: "new",
+    rating: "4.7",
+    reviews: 140,
     image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -76,6 +127,8 @@ const products = [
     oldPrice: 57000,
     badge: "-50%",
     badgeType: "discount",
+    rating: "4.9",
+    reviews: 178,
     image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -87,6 +140,8 @@ const products = [
     oldPrice: null,
     badge: "New",
     badgeType: "new",
+    rating: "4.6",
+    reviews: 95,
     image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -98,6 +153,8 @@ const products = [
     oldPrice: 40000,
     badge: "-20%",
     badgeType: "discount",
+    rating: "4.9",
+    reviews: 112,
     image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -109,6 +166,8 @@ const products = [
     oldPrice: null,
     badge: "New",
     badgeType: "new",
+    rating: "4.8",
+    reviews: 73,
     image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -120,6 +179,8 @@ const products = [
     oldPrice: 41000,
     badge: "-15%",
     badgeType: "discount",
+    rating: "4.8",
+    reviews: 136,
     image: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=700&q=80"
   },
   {
@@ -131,6 +192,8 @@ const products = [
     oldPrice: null,
     badge: null,
     badgeType: null,
+    rating: "4.7",
+    reviews: 81,
     image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=700&q=80"
   }
 ];
@@ -164,19 +227,25 @@ let selectedCategory = new URLSearchParams(window.location.search).get("category
 let selectedBudget = "All";
 let sortOrder = "default";
 let searchQuery = "";
+let appliedCouponCode = "";
+let currentSlide = 0;
+
 let cart = JSON.parse(localStorage.getItem("furniro_cart")) || [];
 let wishlist = JSON.parse(localStorage.getItem("furniro_wish")) || [];
-let currentSlide = 0;
+let orders = JSON.parse(localStorage.getItem("furniro_orders")) || [];
 
 const productsGrid = document.getElementById("productsGrid");
 const showMoreBtn = document.getElementById("showMoreBtn");
 const cartCount = document.getElementById("cartCount");
 const wishCount = document.getElementById("wishCount");
+const orderCountEl = document.getElementById("orderCount");
 const cartDrawer = document.getElementById("cartDrawer");
 const wishlistDrawer = document.getElementById("wishlistDrawer");
+const ordersDrawer = document.getElementById("ordersDrawer");
 const drawerOverlay = document.getElementById("drawerOverlay");
 const cartItemsEl = document.getElementById("cartItems");
 const wishlistItemsEl = document.getElementById("wishlistItems");
+const ordersListEl = document.getElementById("ordersList");
 const cartSubtotalEl = document.getElementById("cartSubtotal");
 const toastEl = document.getElementById("toast");
 
@@ -188,7 +257,20 @@ function showToast(msg) {
   if (!toastEl) return;
   toastEl.textContent = msg;
   toastEl.classList.add("show");
-  setTimeout(() => toastEl.classList.remove("show"), 2200);
+  setTimeout(() => toastEl.classList.remove("show"), 2300);
+}
+
+function getSubtotal() {
+  return cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+}
+
+function getDiscountAmount(subtotal) {
+  if (!appliedCouponCode || !PROMO_CODES[appliedCouponCode] || subtotal <= 0) return 0;
+  const promo = PROMO_CODES[appliedCouponCode];
+  if (promo.type === "percent") {
+    return Math.round((subtotal * promo.value) / 100);
+  }
+  return Math.min(promo.value, subtotal);
 }
 
 function getFilteredProducts() {
@@ -234,6 +316,9 @@ function renderProducts() {
       return `
         <div class="product-card">
           <div class="product-img-wrap">
+            <button class="card-wish-btn ${isLiked ? "liked" : ""}" onclick="toggleWish(${item.id})" title="Wishlist">
+              ${isLiked ? "♥" : "♡"}
+            </button>
             <img src="${item.image}" alt="${item.name}" />
             ${
               item.badge
@@ -246,9 +331,17 @@ function renderProducts() {
           <div class="product-info">
             <h3>${item.name}</h3>
             <p class="product-sub">${item.subtitle}</p>
+            <div class="product-rating">
+              <span class="stars">★ ${item.rating}</span>
+              <span>(${item.reviews} reviews)</span>
+            </div>
             <div class="product-prices">
               <span class="price-now">${formatINR(item.price)}</span>
               ${item.oldPrice ? `<span class="price-old">${formatINR(item.oldPrice)}</span>` : ""}
+            </div>
+            <div class="mobile-card-actions">
+              <button class="mobile-add-btn" onclick="addToCart(${item.id})">+ Add to Cart</button>
+              <button class="mobile-view-btn" onclick="openQuickView(${item.id})">Details</button>
             </div>
           </div>
           <div class="product-overlay">
@@ -332,41 +425,70 @@ if (searchInput) {
   });
 }
 
-function addToCart(id, qtyToAdd = 1) {
+/* Cart & Shipping Progress */
+function addToCart(id, qtyToAdd = 1, finish = "Natural Oak") {
   const product = products.find((p) => p.id === id);
   if (!product) return;
-  const existing = cart.find((c) => c.id === id);
+
+  const existing = cart.find((c) => c.id === id && (c.finish || "Natural Oak") === finish);
   if (existing) {
     existing.qty += qtyToAdd;
   } else {
-    cart.push({ ...product, qty: qtyToAdd });
+    cart.push({ ...product, qty: qtyToAdd, finish });
   }
   saveAndUpdateCart();
-  showToast(`${qtyToAdd} × ${product.name} added to cart`);
+  showToast(`${qtyToAdd} × ${product.name} (${finish}) added to cart`);
 }
 
-function changeQty(id, delta) {
-  const item = cart.find((c) => c.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    cart = cart.filter((c) => c.id !== id);
+function changeQty(index, delta) {
+  if (!cart[index]) return;
+  cart[index].qty += delta;
+  if (cart[index].qty <= 0) {
+    cart.splice(index, 1);
   }
   saveAndUpdateCart();
 }
 
-function removeFromCart(id) {
-  cart = cart.filter((item) => item.id !== id);
+function removeFromCart(index) {
+  cart.splice(index, 1);
   saveAndUpdateCart();
+}
+
+function updateFreeShippingBar() {
+  const textEl = document.getElementById("shippingBarText");
+  const fillEl = document.getElementById("shippingBarFill");
+  if (!textEl || !fillEl) return;
+
+  const subtotal = getSubtotal();
+  const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_GOAL) * 100));
+  fillEl.style.width = pct + "%";
+
+  if (subtotal >= FREE_SHIPPING_GOAL) {
+    textEl.innerHTML = `🎉 You unlocked <strong>FREE Express Delivery!</strong>`;
+  } else {
+    const remaining = FREE_SHIPPING_GOAL - subtotal;
+    textEl.innerHTML = `Add <strong>${formatINR(remaining)}</strong> more for <strong>FREE Delivery!</strong>`;
+  }
 }
 
 function saveAndUpdateCart() {
   localStorage.setItem("furniro_cart", JSON.stringify(cart));
   const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+  const subtotal = getSubtotal();
+  const discount = getDiscountAmount(subtotal);
+  const finalTotal = Math.max(0, subtotal - discount);
 
   if (cartCount) cartCount.textContent = totalQty;
-  if (cartSubtotalEl) cartSubtotalEl.textContent = formatINR(subtotal);
+  if (cartSubtotalEl) {
+    cartSubtotalEl.innerHTML =
+      discount > 0
+        ? `<span style="font-size:13px; color:#777; text-decoration:line-through; margin-right:6px;">${formatINR(
+            subtotal
+          )}</span>${formatINR(finalTotal)}`
+        : formatINR(subtotal);
+  }
+
+  updateFreeShippingBar();
 
   if (!cartItemsEl) return;
   if (cart.length === 0) {
@@ -376,25 +498,109 @@ function saveAndUpdateCart() {
 
   cartItemsEl.innerHTML = cart
     .map(
-      (item) => `
+      (item, idx) => `
       <div class="drawer-item">
         <img src="${item.image}" alt="${item.name}" />
         <div class="drawer-item-info">
           <h4>${item.name}</h4>
-          <p>${formatINR(item.price)} each</p>
+          <p>${item.finish || "Natural Oak"} • ${formatINR(item.price)} each</p>
           <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
             <span>${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
           </div>
         </div>
-        <button class="remove-item" onclick="removeFromCart(${item.id})">✕</button>
+        <button class="remove-item" onclick="removeFromCart(${idx})">✕</button>
       </div>
     `
     )
     .join("");
 }
 
+const clearCartBtn = document.getElementById("clearCartBtn");
+if (clearCartBtn) {
+  clearCartBtn.addEventListener("click", () => {
+    if (cart.length === 0) return;
+    cart = [];
+    appliedCouponCode = "";
+    updateCouponMessages("");
+    saveAndUpdateCart();
+    showToast("Cart cleared");
+  });
+}
+
+/* Promo / Coupon Code */
+function updateCouponMessages(message = "", isError = false) {
+  [document.getElementById("cartCouponMsg"), document.getElementById("checkoutCouponMsg")].forEach((el) => {
+    if (!el) return;
+    el.textContent = message;
+    el.classList.toggle("error", isError);
+  });
+}
+
+function handleApplyCoupon(inputEl) {
+  if (!inputEl) return;
+  const code = inputEl.value.trim().toUpperCase();
+  const subtotal = getSubtotal();
+
+  if (!code) {
+    appliedCouponCode = "";
+    updateCouponMessages("Promo code cleared.", false);
+    saveAndUpdateCart();
+    renderCheckoutSummary();
+    return;
+  }
+
+  if (subtotal <= 0) {
+    updateCouponMessages("Add items to cart first.", true);
+    return;
+  }
+
+  if (!PROMO_CODES[code]) {
+    appliedCouponCode = "";
+    updateCouponMessages("Invalid code. Try FURNIRO10 or FURNIRO500.", true);
+    saveAndUpdateCart();
+    renderCheckoutSummary();
+    return;
+  }
+
+  appliedCouponCode = code;
+  const cartInput = document.getElementById("cartCouponInput");
+  const checkoutInput = document.getElementById("checkoutCouponInput");
+  if (cartInput) cartInput.value = code;
+  if (checkoutInput) checkoutInput.value = code;
+
+  const discount = getDiscountAmount(subtotal);
+  updateCouponMessages(`${code} applied (${PROMO_CODES[code].label}) — saved ${formatINR(discount)}!`, false);
+  saveAndUpdateCart();
+  renderCheckoutSummary();
+}
+
+const applyCartCouponBtn = document.getElementById("applyCartCouponBtn");
+const cartCouponInput = document.getElementById("cartCouponInput");
+if (applyCartCouponBtn && cartCouponInput) {
+  applyCartCouponBtn.addEventListener("click", () => handleApplyCoupon(cartCouponInput));
+  cartCouponInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleApplyCoupon(cartCouponInput);
+    }
+  });
+}
+
+const applyCheckoutCouponBtn = document.getElementById("applyCheckoutCouponBtn");
+const checkoutCouponInput = document.getElementById("checkoutCouponInput");
+if (applyCheckoutCouponBtn && checkoutCouponInput) {
+  applyCheckoutCouponBtn.addEventListener("click", () => handleApplyCoupon(checkoutCouponInput));
+  checkoutCouponInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      handleApplyCoupon(checkoutCouponInput);
+    }
+  });
+}
+
+/* Wishlist */
 function toggleWish(id) {
   if (wishlist.includes(id)) {
     wishlist = wishlist.filter((w) => w !== id);
@@ -409,7 +615,7 @@ function toggleWish(id) {
 }
 
 function moveWishToCart(id) {
-  addToCart(id, 1);
+  addToCart(id, 1, "Natural Oak");
   wishlist = wishlist.filter((w) => w !== id);
   localStorage.setItem("furniro_wish", JSON.stringify(wishlist));
   updateWishlistUI();
@@ -452,6 +658,7 @@ function shareProduct(name) {
   showToast(`Link copied for ${name}`);
 }
 
+/* Quick View Modal */
 const productModalOverlay = document.getElementById("productModalOverlay");
 const modalBody = document.getElementById("modalBody");
 let modalQty = 1;
@@ -473,8 +680,9 @@ function openQuickView(id) {
         ${formatINR(item.price)}
         ${item.oldPrice ? `<span class="price-old" style="margin-left:8px;">${formatINR(item.oldPrice)}</span>` : ""}
       </p>
+      <span class="stock-pill">✓ In Stock • Delivery in 3–5 business days</span>
       <p class="modal-desc">
-        ${item.subtitle}. Built with kiln-dried hardwood framing and a 2-year structural warranty.
+        ${item.subtitle}. Crafted with kiln-dried solid hardwood framing, scratch-resistant polish, and a 2-year structural warranty.
       </p>
 
       <label style="font-size:13px; font-weight:600;">Wood Finish:</label>
@@ -511,26 +719,22 @@ function updateModalQty(delta) {
 }
 
 function addModalToCart(id) {
-  addToCart(id, modalQty);
+  addToCart(id, modalQty, selectedFinish);
   if (productModalOverlay) productModalOverlay.classList.remove("open");
-  showToast(`Added with ${selectedFinish} finish`);
 }
 
 const closeModalBtn = document.getElementById("closeModalBtn");
 if (closeModalBtn) {
-  closeModalBtn.addEventListener("click", () => {
-    productModalOverlay.classList.remove("open");
-  });
+  closeModalBtn.addEventListener("click", () => productModalOverlay.classList.remove("open"));
 }
 
 if (productModalOverlay) {
   productModalOverlay.addEventListener("click", (e) => {
-    if (e.target === productModalOverlay) {
-      productModalOverlay.classList.remove("open");
-    }
+    if (e.target === productModalOverlay) productModalOverlay.classList.remove("open");
   });
 }
 
+/* Slider */
 function renderSlider() {
   const slideImg = document.getElementById("slideImg");
   if (!slideImg) return;
@@ -573,15 +777,7 @@ if (showMoreBtn) {
   });
 }
 
-const ordersDrawer = document.getElementById("ordersDrawer");
-const ordersListEl = document.getElementById("ordersList");
-const orderCountEl = document.getElementById("orderCount");
-const orderDetailModalOverlay = document.getElementById("orderDetailModalOverlay");
-const orderDetailBody = document.getElementById("orderDetailBody");
-const closeOrderDetailBtn = document.getElementById("closeOrderDetailBtn");
-
-let orders = JSON.parse(localStorage.getItem("furniro_orders")) || [];
-
+/* Drawers */
 function openDrawer(drawer) {
   closeAllDrawers();
   if (drawer) drawer.classList.add("open");
@@ -616,15 +812,11 @@ const wishCloseBtn = document.getElementById("wishCloseBtn");
 if (wishCloseBtn) wishCloseBtn.addEventListener("click", closeAllDrawers);
 
 const ordersCloseBtn = document.getElementById("ordersCloseBtn");
-if (ordersCloseBtn) {
-  ordersCloseBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    closeAllDrawers();
-  });
-}
+if (ordersCloseBtn) ordersCloseBtn.addEventListener("click", closeAllDrawers);
 
 if (drawerOverlay) drawerOverlay.addEventListener("click", closeAllDrawers);
 
+/* WhatsApp Direct Cart Checkout */
 const whatsappCheckoutBtn = document.getElementById("whatsappCheckoutBtn");
 if (whatsappCheckoutBtn) {
   whatsappCheckoutBtn.addEventListener("click", () => {
@@ -635,16 +827,26 @@ if (whatsappCheckoutBtn) {
 
     let message = "Hello Furniro, I want to order:\n\n";
     cart.forEach((item, index) => {
-      message += `${index + 1}. ${item.name} (${item.qty} × ${formatINR(item.price)}) = ${formatINR(item.qty * item.price)}\n`;
+      message += `${index + 1}. ${item.name} [${item.finish || "Natural Oak"}] (${item.qty} × ${formatINR(
+        item.price
+      )}) = ${formatINR(item.qty * item.price)}\n`;
     });
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    message += `\nTotal: ${formatINR(subtotal)}`;
+
+    const subtotal = getSubtotal();
+    const discount = getDiscountAmount(subtotal);
+    const finalTotal = Math.max(0, subtotal - discount);
+
+    if (discount > 0) {
+      message += `\nPromo (${appliedCouponCode}): -${formatINR(discount)}`;
+    }
+    message += `\nTotal Payable: ${formatINR(finalTotal)}`;
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   });
 }
 
+/* Mobile Menu & Newsletter */
 const menuToggle = document.getElementById("menuToggle");
 if (menuToggle) {
   menuToggle.addEventListener("click", () => {
@@ -662,15 +864,35 @@ if (newsletterForm) {
   });
 }
 
+/* Contact Page Form */
 const contactPageForm = document.getElementById("contactPageForm");
 if (contactPageForm) {
   contactPageForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    showToast("Message sent! We will get back to you soon.");
-    e.target.reset();
+    const name = document.getElementById("contactName").value.trim();
+    const statusEl = document.getElementById("contactFormStatus");
+    if (statusEl) {
+      statusEl.textContent = `Thank you, ${name}! Our team will reply within 2 hours.`;
+      statusEl.classList.remove("error");
+    }
+    showToast("Message sent successfully!");
+    contactPageForm.reset();
   });
 }
 
+const contactWhatsappDirectBtn = document.getElementById("contactWhatsappDirectBtn");
+if (contactWhatsappDirectBtn) {
+  contactWhatsappDirectBtn.addEventListener("click", () => {
+    const name = (document.getElementById("contactName")?.value || "").trim();
+    const msgText = (document.getElementById("contactMessage")?.value || "").trim();
+    const text = `Hello Furniro${name ? " (from " + name + ")" : ""}, ${
+      msgText || "I have a query regarding your furniture collection."
+    }`;
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank");
+  });
+}
+
+/* Checkout Modal */
 const checkoutBtn = document.getElementById("checkoutBtn");
 const checkoutModalOverlay = document.getElementById("checkoutModalOverlay");
 const closeCheckoutModalBtn = document.getElementById("closeCheckoutModalBtn");
@@ -683,14 +905,25 @@ function renderCheckoutSummary() {
   const rows = cart
     .map(
       (item) =>
-        `<div class="checkout-summary-row"><span>${item.name} × ${item.qty}</span><strong>${formatINR(
-          item.price * item.qty
-        )}</strong></div>`
+        `<div class="checkout-summary-row"><span>${item.name} (${item.finish || "Natural Oak"}) × ${
+          item.qty
+        }</span><strong>${formatINR(item.price * item.qty)}</strong></div>`
     )
     .join("");
-  const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  checkoutSummary.innerHTML = `${rows}<div class="checkout-summary-total"><span>Total Payable</span><span>${formatINR(
-    subtotal
+
+  const subtotal = getSubtotal();
+  const discount = getDiscountAmount(subtotal);
+  const finalTotal = Math.max(0, subtotal - discount);
+
+  const discountRow =
+    discount > 0
+      ? `<div class="checkout-summary-row" style="color:var(--badge-green);"><span>Promo (${appliedCouponCode})</span><strong>- ${formatINR(
+          discount
+        )}</strong></div>`
+      : "";
+
+  checkoutSummary.innerHTML = `${rows}${discountRow}<div class="checkout-summary-total"><span>Total Payable</span><span>${formatINR(
+    finalTotal
   )}</span></div>`;
 }
 
@@ -707,16 +940,12 @@ if (checkoutBtn) {
 }
 
 if (closeCheckoutModalBtn) {
-  closeCheckoutModalBtn.addEventListener("click", () => {
-    checkoutModalOverlay.classList.remove("open");
-  });
+  closeCheckoutModalBtn.addEventListener("click", () => checkoutModalOverlay.classList.remove("open"));
 }
 
 if (checkoutModalOverlay) {
   checkoutModalOverlay.addEventListener("click", (e) => {
-    if (e.target === checkoutModalOverlay) {
-      checkoutModalOverlay.classList.remove("open");
-    }
+    if (e.target === checkoutModalOverlay) checkoutModalOverlay.classList.remove("open");
   });
 }
 
@@ -739,12 +968,19 @@ if (checkoutForm) {
     const pincode = document.getElementById("custPincode").value.trim();
     const address = document.getElementById("custAddress").value.trim();
 
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const itemsSummary = cart.map((item) => `${item.name} (${item.qty})`).join(", ");
+    const subtotal = getSubtotal();
+    const discount = getDiscountAmount(subtotal);
+    const finalTotal = Math.max(0, subtotal - discount);
+
+    const itemsSummary = cart
+      .map((item) => `${item.name} [${item.finish || "Natural Oak"}] (${item.qty})`)
+      .join(", ");
+
     const itemsCopy = cart.map((item) => ({
       id: item.id,
       name: item.name,
       subtitle: item.subtitle,
+      finish: item.finish || "Natural Oak",
       price: item.price,
       qty: item.qty,
       image: item.image
@@ -756,19 +992,28 @@ if (checkoutForm) {
       customer: name,
       payment: selectedPaymentMethod,
       status: "Confirmed",
+      coupon: appliedCouponCode || null,
+      discount,
       itemsSummary,
       items: itemsCopy,
       delivery: { name, phone, city, pincode, address },
-      total
+      total: finalTotal
     };
 
     orders.unshift(newOrder);
     localStorage.setItem("furniro_orders", JSON.stringify(orders));
+
+    cart = [];
+    appliedCouponCode = "";
+    if (cartCouponInput) cartCouponInput.value = "";
+    if (checkoutCouponInput) checkoutCouponInput.value = "";
+    updateCouponMessages("");
+    saveAndUpdateCart();
     renderOrdersUI();
 
     checkoutModalOverlay.classList.remove("open");
     checkoutForm.reset();
-    showToast(`Order confirmed for ${name} (${selectedPaymentMethod})!`);
+    showToast(`Order #${newOrder.id} confirmed!`);
   });
 }
 
@@ -790,17 +1035,29 @@ if (checkoutFormWhatsappBtn) {
     }${pincode ? " - " + pincode : ""}\n\nItems:\n`;
 
     cart.forEach((item, index) => {
-      message += `${index + 1}. ${item.name} (${item.qty} × ${formatINR(item.price)}) = ${formatINR(
-        item.qty * item.price
-      )}\n`;
+      message += `${index + 1}. ${item.name} [${item.finish || "Natural Oak"}] (${item.qty} × ${formatINR(
+        item.price
+      )}) = ${formatINR(item.qty * item.price)}\n`;
     });
-    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    message += `\nTotal: ${formatINR(subtotal)}`;
+
+    const subtotal = getSubtotal();
+    const discount = getDiscountAmount(subtotal);
+    const finalTotal = Math.max(0, subtotal - discount);
+
+    if (discount > 0) {
+      message += `\nPromo (${appliedCouponCode}): -${formatINR(discount)}`;
+    }
+    message += `\nTotal Payable: ${formatINR(finalTotal)}`;
 
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank");
   });
 }
+
+/* My Orders: View Details, Reorder & Cancel */
+const orderDetailModalOverlay = document.getElementById("orderDetailModalOverlay");
+const orderDetailBody = document.getElementById("orderDetailBody");
+const closeOrderDetailBtn = document.getElementById("closeOrderDetailBtn");
 
 function renderOrdersUI() {
   if (orderCountEl) orderCountEl.textContent = orders.length;
@@ -817,21 +1074,65 @@ function renderOrdersUI() {
       <div class="order-card">
         <div class="order-top">
           <span>#${ord.id}</span>
-          <span class="order-status">${ord.status}</span>
+          <span class="order-status ${ord.status === "Cancelled" ? "cancelled" : ""}">${ord.status}</span>
         </div>
         <div class="order-badges">
-          <span class="order-pay-badge">Payment: ${ord.payment}</span>
+          <span class="order-pay-badge">${ord.payment}</span>
           <span class="order-pay-badge">${ord.date}</span>
+          ${ord.coupon ? `<span class="order-pay-badge">Code: ${ord.coupon}</span>` : ""}
         </div>
         <p class="order-items-text">${ord.itemsSummary}</p>
         <div class="order-footer-row">
           <span class="order-total-val">${formatINR(ord.total)}</span>
-          <button class="btn btn-primary btn-sm" onclick="openOrderDetails('${ord.id}')">View Details</button>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="reorderItems('${ord.id}')">↻ Reorder</button>
+            ${
+              ord.status !== "Cancelled"
+                ? `<button class="btn btn-outline btn-sm" style="border-color:#c62828; color:#c62828;" onclick="cancelOrder('${ord.id}')">Cancel</button>`
+                : ""
+            }
+            <button class="btn btn-primary btn-sm" onclick="openOrderDetails('${ord.id}')">Details</button>
+          </div>
         </div>
       </div>
     `
     )
     .join("");
+}
+
+function cancelOrder(orderId) {
+  const ord = orders.find((o) => o.id === orderId);
+  if (!ord) return;
+  ord.status = "Cancelled";
+  localStorage.setItem("furniro_orders", JSON.stringify(orders));
+  renderOrdersUI();
+  showToast(`Order #${orderId} cancelled`);
+}
+
+function reorderItems(orderId) {
+  const ord = orders.find((o) => o.id === orderId);
+  if (!ord || !Array.isArray(ord.items) || ord.items.length === 0) {
+    showToast("Unable to reorder this order");
+    return;
+  }
+
+  ord.items.forEach((ordItem) => {
+    const product = products.find((p) => p.id === ordItem.id);
+    if (product) {
+      const finish = ordItem.finish || "Natural Oak";
+      const existing = cart.find((c) => c.id === product.id && (c.finish || "Natural Oak") === finish);
+      if (existing) {
+        existing.qty += ordItem.qty;
+      } else {
+        cart.push({ ...product, qty: ordItem.qty, finish });
+      }
+    }
+  });
+
+  saveAndUpdateCart();
+  closeAllDrawers();
+  openDrawer(cartDrawer);
+  showToast(`Items from #${ord.id} added to cart!`);
 }
 
 function openOrderDetails(orderId) {
@@ -845,7 +1146,7 @@ function openOrderDetails(orderId) {
         <img src="${item.image}" alt="${item.name}" />
         <div class="od-item-info">
           <h4>${item.name}</h4>
-          <p>${item.subtitle} • Qty: ${item.qty}</p>
+          <p>${item.finish || "Natural Oak"} • Qty: ${item.qty}</p>
           <p>Unit Price: ${formatINR(item.price)}</p>
         </div>
         <div class="od-item-price">${formatINR(item.price * item.qty)}</div>
@@ -859,7 +1160,7 @@ function openOrderDetails(orderId) {
   orderDetailBody.innerHTML = `
     <div class="od-header">
       <h2>Order #${ord.id}</h2>
-      <p class="od-sub">Placed on ${ord.date} • Status: <strong style="color:var(--badge-green);">${ord.status}</strong></p>
+      <p class="od-sub">Placed on ${ord.date} • Status: <strong>${ord.status}</strong></p>
     </div>
 
     <div class="od-items-list">
@@ -868,9 +1169,9 @@ function openOrderDetails(orderId) {
 
     <div class="od-info-grid">
       <div class="od-info-box">
-        <h4>Payment Mode</h4>
+        <h4>Payment & Promo</h4>
         <p><strong>${ord.payment}</strong></p>
-        <p style="color:#666; margin-top:4px;">Order Total: ${formatINR(ord.total)}</p>
+        ${ord.coupon ? `<p style="color:var(--badge-green);">Promo ${ord.coupon}: -${formatINR(ord.discount)}</p>` : ""}
       </div>
       <div class="od-info-box">
         <h4>Delivery Address</h4>
@@ -881,7 +1182,7 @@ function openOrderDetails(orderId) {
     </div>
 
     <div class="od-grand-total">
-      <span>Total Amount</span>
+      <span>Total Paid</span>
       <span>${formatINR(ord.total)}</span>
     </div>
   `;
@@ -890,19 +1191,53 @@ function openOrderDetails(orderId) {
 }
 
 if (closeOrderDetailBtn) {
-  closeOrderDetailBtn.addEventListener("click", () => {
-    orderDetailModalOverlay.classList.remove("open");
-  });
+  closeOrderDetailBtn.addEventListener("click", () => orderDetailModalOverlay.classList.remove("open"));
 }
 
 if (orderDetailModalOverlay) {
   orderDetailModalOverlay.addEventListener("click", (e) => {
-    if (e.target === orderDetailModalOverlay) {
-      orderDetailModalOverlay.classList.remove("open");
-    }
+    if (e.target === orderDetailModalOverlay) orderDetailModalOverlay.classList.remove("open");
   });
 }
 
+/* Policy Modal */
+const policyModalOverlay = document.getElementById("policyModalOverlay");
+const policyModalBody = document.getElementById("policyModalBody");
+const closePolicyModalBtn = document.getElementById("closePolicyModalBtn");
+
+function openPolicyModal(key) {
+  const policy = POLICIES[key];
+  if (!policy || !policyModalOverlay || !policyModalBody) return;
+
+  policyModalBody.innerHTML = `
+    <h2>${policy.title}</h2>
+    ${policy.paragraphs.map((p) => `<p>${p}</p>`).join("")}
+  `;
+  policyModalOverlay.classList.add("open");
+}
+
+if (closePolicyModalBtn) {
+  closePolicyModalBtn.addEventListener("click", () => policyModalOverlay.classList.remove("open"));
+}
+
+if (policyModalOverlay) {
+  policyModalOverlay.addEventListener("click", (e) => {
+    if (e.target === policyModalOverlay) policyModalOverlay.classList.remove("open");
+  });
+}
+
+/* Back to Top */
+const backToTopBtn = document.getElementById("backToTopBtn");
+if (backToTopBtn) {
+  window.addEventListener("scroll", () => {
+    backToTopBtn.classList.toggle("visible", window.scrollY > 350);
+  });
+  backToTopBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+}
+
+/* Init */
 document.querySelectorAll(".filter-btn[data-category]").forEach((btn) => {
   btn.classList.toggle("active", btn.dataset.category === selectedCategory);
 });
