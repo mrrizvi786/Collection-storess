@@ -3,96 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact – Abby's Collections</title>
+  <title>Contact Us — Furniro</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23B88E2F'/><text x='50' y='68' font-size='56' font-family='Arial,sans-serif' font-weight='bold' fill='white' text-anchor='middle'>F</text></svg>" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-  <!-- Header / Navbar -->
+  <div class="announcement-bar">
+    <span>🚚 Free Express Delivery above ₹10,000 &nbsp;|&nbsp; Use code <strong>FURNIRO10</strong> for 10% OFF or <strong>FURNIRO500</strong> for ₹500 OFF</span>
+  </div>
+
+  <!-- Navbar -->
   <header class="navbar">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="logo">
-        <span class="logo-mark">▲</span>
-        <span>Abby's Collections</span>
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">F</span>
+        <span class="brand-name">Furniro</span>
       </a>
 
       <nav class="nav-links" id="navLinks">
-        <a href="index.html" class="">Home</a>
-        <a href="shop.html" class="">Shop</a>
-        <a href="about.html" class="">About</a>
-        <a href="contact.html" class="active-link">Contact</a>
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
       </nav>
 
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search sofa, chair, lamp..." />
-      </div>
-
       <div class="nav-actions">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Search furniture..." />
+        </div>
+        <button class="icon-btn" id="ordersOpenBtn" title="My Orders">
+          📦 <span class="badge" id="orderCount">0</span>
+        </button>
         <button class="icon-btn" id="wishlistOpenBtn" title="Wishlist">
-          ♡ <span class="badge-count" id="wishCount">0</span>
+          ♡ <span class="badge" id="wishCount">0</span>
         </button>
         <button class="icon-btn" id="cartOpenBtn" title="Cart">
-          🛒 <span class="badge-count" id="cartCount">0</span>
+          🛒 <span class="badge" id="cartCount">0</span>
         </button>
-        <button class="icon-btn" id="ordersOpenBtn" title="My Orders">
-          📦 <span class="badge-count" id="orderCount">0</span>
-        </button>
-        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+        <button class="menu-toggle" id="menuToggle">☰</button>
       </div>
     </div>
   </header>
 
-  <!-- Page Banner -->
-  <section class="page-banner">
-    <h1>Contact</h1>
-    <p><strong>Home</strong> &gt; Contact</p>
+  <!-- Contact Banner -->
+  <section class="shop-banner">
+    <div class="container">
+      <h1>Get In Touch With Us</h1>
+      <p><a href="index.html">Home</a> &nbsp;/&nbsp; <span>Contact</span></p>
+    </div>
   </section>
 
   <!-- Contact Section -->
-  <section class="contact-section">
-    <div class="container">
-      <div class="section-header">
-        <h2>Get In Touch With Us</h2>
-        <p>For More Information About Our Product &amp; Services. Please Feel Free To Drop Us An Email.</p>
-      </div>
+  <section class="section container">
+    <div class="section-head">
+      <h2>We’d Love to Help You Style Your Space</h2>
+      <p>Questions about custom sizes, wood finishes, bulk orders, or delivery? Drop us a message anytime.</p>
+    </div>
 
-      <div class="contact-grid">
-        <div class="contact-info-box">
-          <div class="contact-item">
-            <h3>📍 Address</h3>
-            <p>400 University Drive Suite 200 Coral Gables,<br />FL 33134 USA</p>
-          </div>
-          <div class="contact-item">
-            <h3>📞 Phone</h3>
-            <p>Mobile: +(84) 546-6789<br />Hotline: +(84) 456-6789</p>
-          </div>
-          <div class="contact-item">
-            <h3>🕒 Working Time</h3>
-            <p>Monday–Friday: 9:00 - 22:00<br />Saturday–Sunday: 9:00 - 21:00</p>
+    <div class="contact-grid">
+      <div class="contact-info-list">
+        <div class="contact-info-card">
+          <span class="contact-icon">📍</span>
+          <div>
+            <h4>Showroom & Studio</h4>
+            <p>402 Timber Lane, Linking Road, Bandra West, Mumbai — 400050, Maharashtra</p>
           </div>
         </div>
 
-        <form class="contact-form" id="contactPageForm">
-          <div class="form-group">
-            <label for="cName">Your name</label>
-            <input type="text" id="cName" placeholder="Abc" required />
-          </div>
-          <div class="form-group">
-            <label for="cEmail">Email address</label>
-            <input type="email" id="cEmail" placeholder="Abc@def.com" required />
-          </div>
-          <div class="form-group">
-            <label for="cSubject">Subject</label>
-            <input type="text" id="cSubject" placeholder="This is an optional" />
-          </div>
-          <div class="form-group">
-            <label for="cMessage">Message</label>
-            <textarea id="cMessage" rows="4" placeholder="Hi! I'd like to ask about" required></textarea>
-          </div>
+        <div class="contact-info-card">
+          <span class="contact-icon">📞</span>
           <div>
-            <button type="submit" class="btn btn-primary">Submit</button>
+            <h4>Phone & WhatsApp</h4>
+            <p>Mobile: +91 98765 43210<br />Support: support@furniro.in</p>
           </div>
+        </div>
+
+        <div class="contact-info-card">
+          <span class="contact-icon">⏰</span>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Monday – Saturday: 10:00 AM – 8:00 PM<br />Sunday: 11:00 AM – 6:00 PM</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <h3>Send a Message</h3>
+        <form id="contactPageForm" class="checkout-form" style="margin-top:14px;">
+          <div class="form-row">
+            <input type="text" id="contactName" placeholder="Your Name *" required />
+            <input type="email" id="contactEmail" placeholder="Email Address *" required />
+          </div>
+          <input type="text" id="contactSubject" placeholder="Subject (e.g., Custom Sofa / Order Query)" />
+          <textarea id="contactMessage" rows="4" placeholder="Write your message here... *" required></textarea>
+          <div class="checkout-submit-row">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button type="button" class="btn btn-outline" id="contactWhatsappDirectBtn">Chat on WhatsApp</button>
+          </div>
+          <p id="contactFormStatus" class="coupon-msg" style="margin-top:6px;"></p>
         </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Strip -->
+  <section class="trust-strip">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <span>🏆</span>
+        <div>
+          <h4>High Quality</h4>
+          <p>Kiln-dried solid hardwood</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span>🛡️</span>
+        <div>
+          <h4>2-Year Warranty</h4>
+          <p>Structural & termite protection</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span>🚚</span>
+        <div>
+          <h4>Free Shipping</h4>
+          <p>On orders over ₹10,000</p>
+        </div>
+      </div>
+      <div class="trust-item">
+        <span>💬</span>
+        <div>
+          <h4>24 / 7 Support</h4>
+          <p>Dedicated WhatsApp & call care</p>
+        </div>
       </div>
     </div>
   </section>
@@ -100,77 +144,172 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-grid">
-      <div class="footer-brand">
-        <h3>Abby's Collections.</h3>
-        <p>400 University Drive Suite 200 Coral Gables,<br />FL 33134 USA</p>
+      <div>
+        <h3 class="footer-brand">Furniro.</h3>
+        <p class="footer-muted">402 Timber Lane, Linking Road, Bandra West, Mumbai — 400050, Maharashtra</p>
+        <p class="footer-muted" style="margin-top:8px;">support@furniro.in • +91 98765 43210</p>
       </div>
 
-      <div class="footer-col">
-        <h4>Links</h4>
-        <a href="index.html">Home</a>
-        <a href="shop.html">Shop</a>
-        <a href="about.html">About</a>
-        <a href="contact.html">Contact</a>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </div>
 
-      <div class="footer-col">
-        <h4>Help</h4>
-        <a href="contact.html">Payment Options</a>
-        <a href="contact.html">Returns</a>
-        <a href="contact.html">Privacy Policies</a>
+      <div>
+        <h4>Policies & Help</h4>
+        <ul>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('shipping')">Shipping & Returns</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('privacy')">Privacy Policy</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('terms')">Terms & Conditions</a></li>
+          <li><a href="javascript:void(0)" onclick="openPolicyModal('warranty')">2-Year Warranty</a></li>
+        </ul>
       </div>
 
-      <div class="footer-col">
+      <div>
         <h4>Newsletter</h4>
-        <form class="newsletter-form" id="newsletterForm">
-          <input type="email" id="newsletterEmail" placeholder="Enter Your Email Address" required />
+        <form id="newsletterForm" class="newsletter-form">
+          <input type="email" id="newsletterEmail" placeholder="Enter your email" required />
           <button type="submit">SUBSCRIBE</button>
         </form>
-        <p class="newsletter-msg" id="newsletterMsg"></p>
+        <p id="newsletterMsg" class="newsletter-msg"></p>
       </div>
     </div>
-
     <div class="container footer-bottom">
-      <p>2026 Abby's Collections. All rights reserved.</p>
+      <p>© 2026 Furniro Home Living Pvt. Ltd. All rights reserved.</p>
     </div>
   </footer>
 
-  <!-- Cart & Wishlist Overlay + Drawers -->
+  <!-- Overlay -->
   <div class="drawer-overlay" id="drawerOverlay"></div>
 
-  <aside class="side-drawer" id="cartDrawer">
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer">
     <div class="drawer-header">
       <h3>Shopping Cart</h3>
-      <button class="close-drawer" id="cartCloseBtn">✕</button>
+      <button class="close-btn" id="cartCloseBtn">✕</button>
     </div>
+
+    <div class="shipping-bar-wrap">
+      <p id="shippingBarText">Add ₹10,000 more for <strong>FREE Delivery!</strong></p>
+      <div class="shipping-track"><div class="shipping-fill" id="shippingBarFill"></div></div>
+    </div>
+    <div style="display:flex; justify-content:flex-end; padding: 6px 20px 0;">
+      <button type="button" id="clearCartBtn" class="clear-cart-link">Clear Cart</button>
+    </div>
+
     <div class="drawer-body" id="cartItems"></div>
+
     <div class="drawer-footer">
-      <div class="cart-total">
+      <div class="coupon-box">
+        <div class="coupon-row">
+          <input type="text" id="cartCouponInput" placeholder="Promo code (FURNIRO10)" />
+          <button type="button" class="btn btn-outline btn-sm" id="applyCartCouponBtn">Apply</button>
+        </div>
+        <p class="coupon-msg" id="cartCouponMsg"></p>
+      </div>
+
+      <div class="subtotal-row">
         <span>Subtotal</span>
         <strong id="cartSubtotal">₹0</strong>
       </div>
-      <button class="btn btn-whatsapp full-width" id="whatsappCheckoutBtn">Order via WhatsApp</button>
-      <button class="btn btn-primary full-width" id="checkoutBtn" style="margin-top:8px;">Place Demo Order</button>
+      <div class="drawer-actions">
+        <button class="btn btn-primary" id="checkoutBtn">Proceed to Checkout</button>
+        <button class="btn btn-outline" id="whatsappCheckoutBtn">Order on WhatsApp</button>
+      </div>
     </div>
   </aside>
 
-  <aside class="side-drawer" id="wishlistDrawer">
+  <!-- Wishlist Drawer -->
+  <aside class="drawer" id="wishlistDrawer">
     <div class="drawer-header">
-      <h3>My Wishlist</h3>
-      <button class="close-drawer" id="wishCloseBtn">✕</button>
+      <h3>Your Wishlist</h3>
+      <button class="close-btn" id="wishCloseBtn">✕</button>
     </div>
     <div class="drawer-body" id="wishlistItems"></div>
   </aside>
 
-  <!-- Product Quick-View Modal -->
+  <!-- Orders Drawer -->
+  <aside class="drawer" id="ordersDrawer">
+    <div class="drawer-header">
+      <h3>My Orders</h3>
+      <button class="close-btn" id="ordersCloseBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="ordersList"></div>
+  </aside>
+
+  <!-- Quick View Product Modal -->
   <div class="modal-overlay" id="productModalOverlay">
-    <div class="product-modal" id="productModal">
+    <div class="modal-box">
       <button class="modal-close" id="closeModalBtn">✕</button>
-      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-grid" id="modalBody"></div>
     </div>
   </div>
 
-  <!-- Toast Notification -->
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModalOverlay">
+    <div class="modal-box checkout-modal">
+      <button class="modal-close" id="closeCheckoutModalBtn">✕</button>
+      <h2>Complete Your Order</h2>
+      <p class="modal-sub">Enter delivery details and choose your preferred payment method.</p>
+
+      <div class="coupon-box" style="margin-top:12px;">
+        <div class="coupon-row">
+          <input type="text" id="checkoutCouponInput" placeholder="Promo code (FURNIRO10 or FURNIRO500)" />
+          <button type="button" class="btn btn-outline btn-sm" id="applyCheckoutCouponBtn">Apply</button>
+        </div>
+        <p class="coupon-msg" id="checkoutCouponMsg"></p>
+      </div>
+
+      <div id="checkoutSummary" class="checkout-summary"></div>
+
+      <form id="checkoutForm" class="checkout-form">
+        <div class="form-row">
+          <input type="text" id="custName" placeholder="Full Name *" required />
+          <input type="tel" id="custPhone" placeholder="Mobile Number *" required />
+        </div>
+        <div class="form-row">
+          <input type="text" id="custCity" placeholder="City *" required />
+          <input type="text" id="custPincode" placeholder="Pincode *" required />
+        </div>
+        <textarea id="custAddress" rows="2" placeholder="Complete Delivery Address *" required></textarea>
+
+        <label class="pay-label">Select Payment Mode:</label>
+        <div class="pay-options">
+          <button type="button" class="pay-option-btn active" data-pay="UPI">UPI / QR</button>
+          <button type="button" class="pay-option-btn" data-pay="Card">Credit / Debit Card</button>
+          <button type="button" class="pay-option-btn" data-pay="COD">Cash on Delivery</button>
+        </div>
+
+        <div class="checkout-submit-row">
+          <button type="submit" class="btn btn-primary">Confirm Order</button>
+          <button type="button" class="btn btn-outline" id="checkoutFormWhatsappBtn">Send via WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Detail Modal -->
+  <div class="modal-overlay" id="orderDetailModalOverlay">
+    <div class="modal-box order-detail-modal">
+      <button class="modal-close" id="closeOrderDetailBtn">✕</button>
+      <div id="orderDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- Policy Info Modal -->
+  <div class="modal-overlay" id="policyModalOverlay">
+    <div class="modal-box policy-modal">
+      <button class="modal-close" id="closePolicyModalBtn">✕</button>
+      <div id="policyModalBody"></div>
+    </div>
+  </div>
+
+  <button id="backToTopBtn" class="back-to-top" title="Back to top">↑</button>
   <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
